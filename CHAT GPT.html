@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SMA plus insan adzkia</title>
+  <meta name="description" content="Website profil sekolah futuristik — visi, misi, program, guru, fasilitas, galeri, dan kontak." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* -----------------------
+       Theme & Layout
+       ----------------------- */
+    :root{
+      --bg:#1e2e59;
+      --card:rgba(255,255,255,0.04);
+      --glass:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      --accent:#8EE9F9; /* cyan */
+      --accent-2:#8B5CF6; /* violet */
+      --muted:#98A0B3;
+      --radius:14px;
+      --fw: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--fw);
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(107,114,255,0.06), transparent),
+                  radial-gradient(1000px 400px at 90% 90%, rgba(14,165,233,0.03), transparent),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:32px;
+    }
+
+    .container{max-width:1100px;margin:0 auto}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;
+    }
+
+    .brand{
+      display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;display:grid;place-items:center;
+      background:conic-gradient(from 160deg, var(--accent), var(--accent-2));
+      box-shadow:0 6px 18px rgba(139,92,246,0.12), inset 0 -8px 18px rgba(0,0,0,0.35);
+      transform:rotate(16deg);
+    }
+    .brand h1{font-size:18px;margin:0}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:10px;align-items:center}
+    .nav-link{padding:8px 12px;border-radius:10px;background:transparent;color:var(--muted);text-decoration:none;font-weight:600}
+    .nav-link:hover{color:var(--accent);background:rgba(255,255,255,0.02)}
+
+    .cta{padding:8px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#001; font-weight:700;text-decoration:none}
+
+    /* -----------------------
+       Hero
+       ----------------------- */
+    .hero{
+      display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:28px
+    }
+    .card{
+      background:var(--card);backdrop-filter: blur(8px);border-radius:var(--radius);
+      padding:28px;box-shadow:0 6px 30px rgba(2,6,23,0.7);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .eyebrow{font-size:12px;color:var(--muted);letter-spacing:1px}
+    .headline{font-size:34px;line-height:1.02;margin:6px 0 12px;font-weight:800}
+    .sub{color:var(--muted);margin-bottom:18px}
+
+    .metrics{display:flex;gap:12px}
+    .metric{padding:10px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));flex:1}
+    .metric h3{margin:0;font-size:18px}
+    .metric p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    /* futuristic panel */
+    .panel{
+      position:relative;padding:20px;border-radius:12px;overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .panel:before{
+      content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, rgba(110,231,248,0.15), transparent 40%);
+      filter:blur(24px);
+    }
+
+    /* -----------------------
+       Sections
+       ----------------------- */
+    section{margin-top:22px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .program{display:flex;gap:12px;align-items:flex-start}
+    .prog-icon{width:48px;height:48px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:800}
+
+    .teachers{display:flex;gap:12px;flex-wrap:wrap}
+    .teacher{flex:1 1 30%;min-width:200px}
+    .teacher .photo{height:160px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));display:block}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px;display:block}
+
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:14px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+    /* footer */
+    footer{margin-top:28px;padding:20px 0;color:var(--muted);font-size:13px;text-align:center}
+
+    /* small screens */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .grid-3{grid-template-columns:1fr;}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      nav{display:none}
+    }
+
+    /* -----------------------
+       Micro animations
+       ----------------------- */
+    .float{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    .glow{box-shadow:0 6px 30px rgba(110,231,248,0.08),0 0 18px rgba(139,92,246,0.06)}
+
+    /* buttons */
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#001}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <a href="#" class="brand">
+        <div class="logo" aria-hidden>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 12L11 3L20 12L11 21L2 12Z" fill="white" fill-opacity="0.95"/>
+          </svg>
+        </div>
+        <div>
+          <h1>SMA plus insan adzkia</h1>
+          <p>Bergerak ke masa depan — sains, seni & teknologi</p>
+        </div>
+      </a>
+
+      <nav role="navigation" aria-label="Main navigation">
+        <a class="nav-link" href="#about">Tentang</a>
+        <a class="nav-link" href="#program">Program</a>
+        <a class="nav-link" href="#guru">Guru</a>
+        <a class="nav-link" href="#fasilitas">Fasilitas</a>
+        <a class="nav-link" href="#kontak">Kontak</a>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="cta" href="#pendaftaran">Daftar Sekarang</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card">
+          <div class="eyebrow">Sekolah Menengah Atas — Profil</div>
+          <h2 class="headline">Mencetak Generasi <span style="color:var(--accent)">Inovator</span> & <span style="color:var(--accent-2)">Pemimpin</span> masa depan</h2>
+          <p class="sub">SMA plus insan adzkia menyediakan pendidikan holistik yang menggabungkan teknologi, kreativitas, dan karakter untuk menyiapkan murid menghadapi tantangan abad 21.</p>
+
+          <div class="metrics" aria-hidden>
+            <div class="metric">
+              <h3>1200+</h3>
+              <p>Siswa Aktif</p>
+            </div>
+            <div class="metric">
+              <h3>85</h3>
+              <p>Guru & Staf</p>
+            </div>
+            <div class="metric">
+              <h3>25</h3>
+              <p>Program Ekskul & Labs</p>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:10px">
+            <a href="#program" class="btn btn-primary">Lihat Program</a>
+            <a href="#kontak" class="btn ghost">Hubungi Kami</a>
+          </div>
+
+          <div style="margin-top:18px;color:var(--muted);font-size:13px">Visi: "Menjadi lembaga pendidikan unggul yang adaptif terhadap teknologi dan berwawasan kebangsaan."</div>
+        </div>
+
+        <aside class="panel float">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-size:12px;color:var(--muted)">Status Akreditasi</div>
+                <div style="font-weight:800;font-size:20px">A+</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:12px;color:var(--muted)">Rata-rata Nilai</div>
+                <div style="font-weight:800;font-size:20px">88.4</div>
+              </div>
+            </div>
+
+            <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03)" />
+
+            <div>
+              <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Program Unggulan</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <span style="padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:700;font-size:13px">Robotics Lab</span>
+                <span style="padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:700;font-size:13px">AI & Data</span>
+                <span style="padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:700;font-size:13px">Kewirausahaan</span>
+              </div>
+            </div>
+
+            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-size:12px;color:var(--muted)">Kunjungan Virtual</div>
+                <div style="font-weight:700">360° Campus Tour</div>
+              </div>
+              <a class="btn ghost" href="#galeri">Masuk</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Tentang -->
+      <section id="about" class="card">
+        <h3>Tentang SMA plus insan adzkia</h3>
+        <p style="color:var(--muted)">Didirikan pada tahun 2005, SMAN Futuristika berfokus pada pengembangan kapasitas sains, teknologi, seni, dan kewirausahaan. Kami percaya pendidikan yang kuat adalah perpaduan kompetensi, karakter, dan kreativitas.</p>
+
+        <div class="grid-3" style="margin-top:14px">
+          <div class="card panel">
+            <h4>Visi</h4>
+            <p class="sub">Menjadi pusat pendidikan yang menghasilkan lulusan mampu bersaing di tingkat nasional dan internasional.</p>
+          </div>
+          <div class="card panel">
+            <h4>Misi</h4>
+            <ol class="sub">
+              <li>Membangun budaya riset dan inovasi.</li>
+              <li>Mengintegrasikan teknologi dalam proses pembelajaran.</li>
+              <li>Mengembangkan karakter kebangsaan dan kepemimpinan.</li>
+            </ol>
+          </div>
+          <div class="card panel">
+            <h4>Nilai Inti</h4>
+            <p class="sub">Integritas • Kolaborasi • Kreativitas • Inklusivitas</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Program -->
+      <section id="program">
+        <h3>Program & Kurikulum</h3>
+        <p class="sub">Kurikulum adaptif yang menekankan project-based learning, ekstrakurikuler teknologi, dan persiapan karier.</p>
+
+        <div class="grid-3" style="margin-top:12px">
+          <div class="card program panel">
+            <div class="prog-icon">AI</div>
+            <div>
+              <h4>AI & Data Science</h4>
+              <p class="sub">Belajar machine learning dasar, analisis data, dan penerapan untuk proyek nyata.</p>
+            </div>
+          </div>
+
+          <div class="card program panel">
+            <div class="prog-icon">RB</div>
+            <div>
+              <h4>Robotics & IoT</h4>
+              <p class="sub">Laboratorium robotika terpadu dengan kompetisi tahunan.</p>
+            </div>
+          </div>
+
+          <div class="card program panel">
+            <div class="prog-icon">EN</div>
+            <div>
+              <h4>Entrepreneurship</h4>
+              <p class="sub">Pendampingan wirausaha pelajar dari ide hingga pasar.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Guru -->
+      <section id="guru" class="card">
+        <h3>Guru & Staf</h3>
+        <p class="sub">Tim pengajar bersertifikat dengan pengalaman akademik dan industri.</p>
+
+        <div class="teachers" style="margin-top:12px">
+          <div class="teacher panel">
+            <img class="photo" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=60" alt="Guru 1">
+            <h4 style="margin-top:8px">Ibu Siti Rahma</h4>
+            <p class="sub">Kepala Laboratorium — AI & Data</p>
+          </div>
+          <div class="teacher panel">
+            <img class="photo" src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?w=800&q=60" alt="Guru 2">
+            <h4 style="margin-top:8px">Bapak Andi Setiawan</h4>
+            <p class="sub">Koordinator Ekstrakurikuler Robotics</p>
+          </div>
+          <div class="teacher panel">
+            <img class="photo" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&q=60" alt="Guru 3">
+            <h4 style="margin-top:8px">Ibu Rina Kusuma</h4>
+            <p class="sub">Pembimbing Kewirausahaan</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fasilitas -->
+      <section id="fasilitas">
+        <h3>Fasilitas</h3>
+        <div class="grid-3" style="margin-top:12px">
+          <div class="card panel">
+            <h4>Smart Lab & Makerspace</h4>
+            <p class="sub">Dilengkapi 3D printer, CNC, kit robotika, dan workstation data science.</p>
+          </div>
+          <div class="card panel">
+            <h4>Perpustakaan Digital</h4>
+            <p class="sub">Akses e-book, jurnal internasional, dan ruang diskusi kolaboratif.</p>
+          </div>
+          <div class="card panel">
+            <h4>Aula & Studio Kreatif</h4>
+            <p class="sub">Ruang untuk kegiatan seni, pementasan, dan workshop.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Galeri -->
+      <section id="galeri" class="card">
+        <h3>Galeri</h3>
+        <p class="sub">Cuplikan kegiatan siswa, lab, dan prestasi.</p>
+        <div class="gallery" style="margin-top:12px">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=60" alt="galeri1">
+          <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?w=800&q=60" alt="galeri2">
+          <img src="https://images.unsplash.com/photo-1521747116042-5a810fda9664?w=800&q=60" alt="galeri3">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=60" alt="galeri4">
+          <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?w=800&q=60" alt="galeri5">
+          <img src="https://images.unsplash.com/photo-1521747116042-5a810fda9664?w=800&q=60" alt="galeri6">
+        </div>
+      </section>
+
+      <!-- Kontak -->
+      <section id="kontak" class="card">
+        <h3>Kontak & Pendaftaran</h3>
+        <div class="contact-grid" style="margin-top:12px">
+          <div>
+            <p class="sub">Alamat: Jl. Cendekia No.99, Kota Inovasi — Telp: (021) 555-1234 — Email: info@futuristika.sch.id</p>
+            <h4 style="margin-top:10px">Form Pendaftaran Singkat</h4>
+            <form id="contactForm" onsubmit="return handleSubmit(event)">
+              <label for="name">Nama Lengkap</label>
+              <input id="name" name="name" required>
+
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required>
+
+              <label for="grade">Kelas yang Dituju</label>
+              <select id="grade" name="grade">
+                <option>10 (Kelas X)</option>
+                <option>11 (Kelas XI)</option>
+                <option>12 (Kelas XII)</option>
+              </select>
+
+              <label for="note">Pesan / Catatan</label>
+              <textarea id="note" name="note" rows="4"></textarea>
+
+              <div style="margin-top:10px;display:flex;gap:10px">
+                <button type="submit" class="btn btn-primary">Kirim Pendaftaran</button>
+                <button type="reset" class="btn ghost">Reset</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="panel">
+            <h4>Jam Operasional</h4>
+            <p class="sub">Senin - Jumat: 07.30 - 15.30 WIB<br/>Sabtu: 08.00 - 12.00 WIB</p>
+
+            <h4 style="margin-top:12px">Peta Lokasi</h4>
+            <div style="height:160px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:grid;place-items:center;color:var(--muted)">[Embed Maps]</div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      © "SMAN Futuristika" — All rights reserved • Dibuat dengan ❤️ dan teknologi
+    </footer>
+  </div>
+
+  <script>
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const href=a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          const el=document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    });
+
+    // Simple form handler: example only (no backend) -> show success message
+    function handleSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = new FormData(form);
+      const name = data.get('name');
+      alert('Terima kasih, ' + name + '! Form pendaftaran Anda telah diterima (demo).');
+      form.reset();
+      return false;
+    }
+
+    // Accessibility: prefer-reduced-motion
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(prefersReduced){
+      document.querySelectorAll('.float').forEach(n=>n.style.animation='none');
+    }
+    
+    <style>
+  /* Animasi masuk mulus */
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<script>
+  // Tambahkan class animasi ke semua paragraf dan list item
+  document.querySelectorAll('p, li').forEach(el => {
+    el.classList.add('fade-in-up');
+  });
+
+  // Observer untuk memicu animasi saat elemen terlihat
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target); // hanya sekali animasi
+      }
+    });
+  }, { threshold: 0.1 });
+
+  // Daftarkan semua elemen yang ingin dianimasikan
+  document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+</script>
+
+    
+  </script>
+  
+  
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Animasi Diagram Batang</title>
+  <style>
+    .chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 200px;
+      border-bottom: 2px solid #333;
+      padding: 20px;
+    }
+
+    .bar {
+      width: 40px;
+      background: linear-gradient(to top, #007bff, #04ff);
+      height: 0;
+      border-radius: 8px;
+      animation: grow 2s ease-out forwards;
+    }
+
+    .bar:nth-child(1) { animation-delay: 0.1s; }
+    .bar:nth-child(2) { animation-delay: 0.4s; }
+    .bar:nth-child(3) { animation-delay: 0.3s; }
+    .bar:nth-child(4) { animation-delay: 0.2s; }
+
+    @keyframes grow {
+      from { height: 0; }
+      to { height: var(--target-height); }
+    }
+  </style>
+</head>
+<body>
+  <div class="chart">
+    <div class="bar" style="--target-height: 120px;"></div>
+    <div class="bar" style="--target-height: 180px;"></div>
+    <div class="bar" style="--target-height: 80px;"></div>
+    <div class="bar" style="--target-height: 180px;"></div>
+    <div class="bar" style="--target-height: 90px;"></div>
+    <div class="bar" style="--target-height: 150px;"></div>
+  </div>
+</body>
+</html>
+  
+  
+  <h2>FAQ Sederhana</h2>
+
+<details>
+  <summary>Apa itu HTML?</summary>
+  <p>HTML adalah bahasa markup untuk membuat struktur halaman web.</p>
+</details>
+
+<details>
+  <summary>Apa fungsi tag details?</summary>
+  <p>Untuk menyembunyikan konten yang bisa dibuka/tutup oleh pengguna.</p>
+</details>
+
+<details open>
+  <summary>Contoh dengan "open"</summary>
+  <p>Tag details ini langsung terbuka saat halaman dimuat.</p>
+</details>
+  
+</body>
+</html>
